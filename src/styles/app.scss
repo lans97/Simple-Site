@@ -1,0 +1,18 @@
+
+@use "./theme/colors.scss";
+@use "./theme/spacing.scss";
+@use "./theme/typography.scss";
+
+@use "./layouts";
+
+@use "./components";
+
+@use "./pages";
+
+@use "./foundation";
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+}

@@ -1,0 +1,137 @@
+@use "../foundation/breakpoints" as *;
+
+.navbar {
+  position: relative;
+}
+
+.navbar__bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: var(--space-4);
+
+  background-color: var(--color-surface);
+  border-bottom: 2px solid var(--color-highlight-medium);
+}
+
+.navbar__brand {
+  text-decoration: none;
+  color: var(--color-text-primary);
+  background-color: var(--color-highlight-high);
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+
+  padding: var(--space-3) var(--space-4);
+}
+
+.navbar__toggle {
+  border: none;
+  background-color: var(--color-overlay);
+  color: var(--color-foam);
+  font-size: var(--font-size-6);
+  border-radius: 25px;
+
+  width: 44px;
+  height: 44px;
+
+  justify-self: end;
+
+  grid-column: 3;
+  grid-row: 1;
+
+  &:hover {
+    background-color: var(--color-highlight-medium);
+    cursor: pointer;
+  }
+
+  border: solid 1px var(--color-highlight-medium);
+}
+
+.navbar__menu--desktop {
+  display: none;
+
+  .navbar__link {
+    margin: var(--space-0) var(--space-1);
+    padding: var(--space-3) var(--space-3);
+    background-color: var(--color-overlay);
+    border-radius: 15px;
+  }
+}
+
+.navbar__menu--mobile {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-surface);
+
+  .navbar__link {
+    margin: var(--space-2) var(--space-0);
+    padding: var(--space-3) var(--space-3);
+    background-color: var(--color-overlay);
+    border-radius: 15px;
+  }
+}
+
+.navbar__scrim {
+  position: fixed;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+}
+
+.navbar__drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100dvh;
+  width: min(75vw, 16rem);
+  transform: translateX(100%);
+  transition: transform 200ms ease;
+  padding: var(--space-2) var(--space-2);
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
+  border-left: solid 2px var(--color-highlight-high);
+}
+
+.navbar[data-open] {
+  .navbar__scrim {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .navbar__drawer {
+    transform: translateX(0);
+  }
+}
+
+.navbar__link {
+  text-decoration: none;
+  color: var(--color-text-primary);
+  &:hover {
+    background-color: var(--color-highlight-medium);
+    cursor: pointer;
+  }
+}
+
+@include up(md) {
+  .navbar__toggle {
+    display: none;
+  }
+
+  .navbar__drawer {
+    display: none;
+  }
+
+  .navbar__scrim {
+    display: none;
+  }
+
+  .navbar__menu--desktop {
+    display: flex;
+    gap: var(--space-4);
+    justify-self: end;
+
+    grid-column: 3;
+  }
+}

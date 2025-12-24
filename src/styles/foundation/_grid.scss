@@ -1,0 +1,42 @@
+@use "breakpoints" as *;
+@use "sass:math";
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-inline: calc(--space-3 * -1);
+}
+
+.col {
+  padding-inline: 1rem;
+  flex: 1 0 0%;
+}
+
+@each $bp, $min in $bps {
+  @include up($bp) {
+    @for $s from 1 through $columns {
+      .col-#{$bp}-#{$s} {
+        flex: 0 0 auto;
+        width: math.percentage(calc($s / $columns));
+      }
+    }
+  }
+}
+
+@each $bp, $min in $bps {
+  @include up($bp) {
+    .col-#{$bp} {
+      flex: 1 0 0%;
+      width: auto;
+    }
+  }
+}
+
+@each $bp, $min in $bps {
+  @include up($bp) {
+    .col-#{$bp}-auto {
+      flex: 0 0 auto;
+      width: auto;
+    }
+  }
+}

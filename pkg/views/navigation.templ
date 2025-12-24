@@ -1,0 +1,37 @@
+package views
+
+templ LandingNavbar() {
+	<header class="navbar" data-navbar>
+		<div class="navbar__bar">
+			<button
+				class="navbar__toggle"
+				type="button"
+				data-navbar-toggle
+				aria-controls="navbar-drawer"
+				aria-expanded="false"
+			>
+				☰
+			</button>
+			<a class="navbar__brand" href="/">L</a>
+			<nav class="navbar__menu navbar__menu--desktop" aria-label="Primary">
+				@NavbarList()
+			</nav>
+		</div>
+		<div class="navbar__scrim" data-navbar-scrim></div>
+		<aside class="navbar__drawer" id="navbar-drawer" data-navbar-drawer>
+			<nav class="navbar__menu navbar__menu--mobile" aria-label="Primary mobile">
+				@NavbarList()
+			</nav>
+		</aside>
+	</header>
+}
+
+templ LandingNavbarItem(href string, name string) {
+	<a class="navbar__link" href={ href }>{ name }</a>
+}
+
+templ NavbarList() {
+	@LandingNavbarItem("/", "Home")
+	@LandingNavbarItem("/about", "About")
+	@LandingNavbarItem("/contact", "Contact")
+}

@@ -1,0 +1,9 @@
+@use "breakpoints" as *;
+
+@each $size, $value in $bps {
+  @include up($size) {
+    .hidden-#{$size} {
+      display: none !important;
+    }
+  }
+}

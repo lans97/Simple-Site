@@ -1,0 +1,8 @@
+tmp/
+.air.toml
+*_templ.go
+node_modules/
+*.css
+*.css.map
+static/
+package-lock.json

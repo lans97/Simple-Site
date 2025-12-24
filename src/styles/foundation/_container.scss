@@ -1,0 +1,23 @@
+@use "breakpoints" as *;
+
+.container {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: var(--space-3);
+
+  @include up(sm) {
+    max-width: 640px;
+  }
+
+  @include up(md) {
+    max-width: 768px;
+  }
+
+  @include up(lg) {
+    max-width: 1024px;
+  }
+
+  @include up(xl) {
+    max-width: 1280px;
+  }
+}

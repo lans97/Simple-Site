@@ -1,0 +1,39 @@
+@use "sass:map";
+
+$bps: (
+  xs: 0,
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px,
+);
+
+$columns: 12;
+
+@mixin up($size) {
+  $min: map.get($bps, $size);
+  @if $min == null {
+    @error "Unknown breakpoint: #{$bp}";
+  }
+  @if $min == 0 {
+    @content;
+  } @else {
+    @media (min-width: $min) {
+      @content;
+    }
+  }
+}
+
+@mixin down($size) {
+  $max: map.get($bps, $size);
+  @if $max == null {
+    @error "Unknown breakpoint: #{$bp}";
+  }
+  @if $max == 1200px {
+    @content;
+  } @else {
+    @media (max-width: $max) {
+      @content;
+    }
+  }
+}
